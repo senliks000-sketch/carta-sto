@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автотехцентр Carta — Шиномонтаж, ТО и кузовной ремонт в Казани</title>
+  <meta name="description" content="Автосервис и автотехцентр Carta в Казани (ул. Магаданская, 18В). Шиномонтаж, базовое сервисное обслуживание, кузовной ремонт. Рейтинг 4.8 на Яндекс Картах." />
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF2F7;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #DBEAFE;
+      --max-color: #2563EB;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .text-accent {
+      color: var(--accent);
+    }
+
+    /* КНОПКИ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn--sm {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn--outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn--max {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .btn--max:hover {
+      background: #1E293B;
+    }
+
+    .btn--ghost {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
+    .btn--ghost:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* ШАПКА */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .logo__badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header__phone-wrap {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+    }
+
+    .header__phone {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .header__hours {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ПЕРВЫЙ ЭКРАН */
+    .hero {
+      padding: 48px 0 60px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero__title {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .hero__subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .hero__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat__num {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat__label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ФОРМА ЗАПИСИ */
+    .hero__card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card__title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card__desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .form__status {
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 18px;
+      color: #16A34A;
+    }
+    /* СЕКЦИИ И ПРЕИМУЩЕСТВА */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section__head {
+      margin-bottom: 28px;
+    }
+
+    .section__head h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section__head p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card__num {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ПРАЙС-ЛИСТ */
+    .price-table {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .price-row__info h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .price-row__info p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .price-row__right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .price-tag {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* КОНТАКТЫ */
+    .contacts-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .contacts-box__info h2 {
+      font-size: 25px;
+      margin-bottom: 16px;
+    }
+
+    .contacts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .contacts-list strong {
+      color: var(--text);
+    }
+
+    .contacts-box__btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .map-placeholder {
+      height: 100%;
+      min-height: 220px;
+      background: var(--surface-alt);
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav,
+      .header__phone-wrap {
+        display: none;
+      }
+
+      .hero__grid,
+      .features,
+      .contacts-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__title {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 70px;
+      }
+
+      .hero__buttons .btn {
+        width: 100%;
+      }
+
+      .price-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .price-row__right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .footer__inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.96);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      }
+
+      .mobile-bar__btn {
+        text-align: center;
+        padding: 12px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 14px;
+        color: #FFFFFF;
+      }
+
+      .mobile-bar__btn--call {
+        background: var(--accent);
+      }
+
+      .mobile-bar__btn--max {
+        background: #0F172A;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__badge">СТО</span>
+        <span>CARTA</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#services">Услуги и цены</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="header__phone-wrap">
+          <a href="tel:+79872780021" class="header__phone">+7 (987) 278-00-21</a>
+          <span class="header__hours">Казань, ул. Магаданская, 18В</span>
+        </div>
+        <a href="https://max.ru" target="_blank" rel="noopener" class="btn btn--max btn--sm">
+          Написать в MAX
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <div class="badge">★★★★★ 4.8 на Яндекс Картах • Казань</div>
+        <h1 class="hero__title">
+          Автотехцентр <span class="text-accent">Carta</span> — шиномонтаж, ТО и кузовной ремонт
+        </h1>
+        <p class="hero__subtitle">
+          Профессиональное обслуживание автомобилей на ул. Магаданской, 18В. Точная диагностика, прозрачная смета до начала работ и быстрая запись онлайн.
+        </p>
+
+        <div class="hero__buttons">
+          <a href="#booking" class="btn btn--primary">Записаться на сервис</a>
+          <a href="https://max.ru" target="_blank" rel="noopener" class="btn btn--outline">
+            Рассчитать цену в MAX
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__num">4.8 ★</span>
+            <span class="stat__label">оценка клиентов</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">3 направления</span>
+            <span class="stat__label">ТО, кузов, шины</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">Гарантия</span>
+            <span class="stat__label">на все виды работ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ФОРМА ЗАПИСИ -->
+      <div class="hero__card" id="booking">
+        <h2 class="card__title">Онлайн-запись в Carta</h2>
+        <p class="card__desc">Оставьте заявку — мастер свяжется с вами для уточнения удобного времени</p>
+
+        <form class="form" id="bookingForm">
+          <label class="field">
+            <span>Ваше имя</span>
+            <input type="text" name="name" placeholder="Например, Руслан" required />
+          </label>
+
+          <label class="field">
+            <span>Телефон или контакт в MAX</span>
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+          </label>
+
+          <label class="field">
+            <span>Выберите услугу</span>
+            <select name="service">
+              <option value="Шиномонтаж и балансировка">Шиномонтаж и балансировка — от 1 200 ₽</option>
+              <option value="Базовое сервисное обслуживание (ТО)">Базовое сервисное обслуживание (ТО) — от 1 000 ₽</option>
+              <option value="Кузовной ремонт и покраска">Кузовной ремонт и покраска — от 3 500 ₽</option>
+              <option value="Диагностика ходовой части">Диагностика ходовой части — 600 ₽</option>
+              <option value="Другой вопрос">Другой вопрос / консультация</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+          <p class="form__status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="section" id="advantages">
+    <div class="container">
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-card__num">01</div>
+          <h3>Комплексный подход</h3>
+          <p>От сезонной переобувки и замены масла до сложного восстановления геометрии и покраски кузова в одном месте.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__num">02</div>
+          <h3>Честная стоимость</h3>
+          <p>Согласуем список работ и запчастей заранее. Никаких внезапных доплат при выдаче автомобиля.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__num">03</div>
+          <h3>Удобная связь в MAX</h3>
+          <p>Можно прислать фото повреждения кузова или список запчастей в мессенджер и сразу узнать цену ремонта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРАЙС-ЛИСТ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section__head">
+        <h2>Основные услуги автотехцентра</h2>
+        <p>Ориентировочный прайс-лист. Точную стоимость под ваш автомобиль подскажем по телефону или в MAX.</p>
+      </div>
+
+      <div class="price-table">
+        <div class="price-row">
+          <div class="price-row__info">
+            <h3>Шиномонтаж и балансировка колес</h3>
+            <p>Снятие/установка, перебортовка, точная балансировка и проверка давления</p>
+          </div>
+          <div class="price-row__right">
+            <span class="price-tag">от 1 200 ₽</span>
+            <button type="button" class="btn btn--ghost js-select-service" data-service="Шиномонтаж и балансировка">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-row__info">
+            <h3>Базовое сервисное обслуживание (ТО)</h3>
+            <p>Замена моторного масла, масляного, воздушного и салонного фильтров, проверка жидкостей</p>
+          </div>
+          <div class="price-row__right">
+            <span class="price-tag">от 1 000 ₽</span>
+            <button type="button" class="btn btn--ghost js-select-service" data-service="Базовое сервисное обслуживание (ТО)">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-row__info">
+            <h3>Кузовной ремонт и локальная покраска</h3>
+            <p>Устранение вмятин, царапин, сколов, ремонт бамперов и восстановление ЛКП</p>
+          </div>
+          <div class="price-row__right">
+            <span class="price-tag">от 3 500 ₽</span>
+            <button type="button" class="btn btn--ghost js-select-service" data-service="Кузовной ремонт и покраска">Выбрать</button>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-row__info">
+            <h3>Диагностика ходовой части и тормозов</h3>
+            <p>Полный осмотр подвески на подъемнике, проверка колодок, дисков и рулевого управления</p>
+          </div>
+          <div class="price-row__right">
+            <span class="price-tag">600 ₽</span>
+            <button type="button" class="btn btn--ghost js-select-service" data-service="Диагностика ходовой части">Выбрать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="section" id="contacts">
+    <div class="container contacts-box">
+      <div class="contacts-box__info">
+        <h2>Контакты автотехцентра Carta</h2>
+        <ul class="contacts-list">
+          <li><strong>Адрес:</strong> г. Казань, Магаданская улица, 18В</li>
+          <li><strong>Телефон:</strong> <a href="tel:+79872780021">+7 (987) 278-00-21</a></li>
+          <li><strong>Рейтинг:</strong> 4.8 ★ на Яндекс Картах</li>
+          <li><strong>Мессенджеры:</strong> Быстрая запись и оценка фото в MAX</li>
+        </ul>
+        <div class="contacts-box__btns">
+          <a href="tel:+79872780021" class="btn btn--primary">Позвонить</a>
+          <a href="https://max.ru" target="_blank" rel="noopener" class="btn btn--max">Написать в MAX</a>
+        </div>
+      </div>
+
+      <div class="contacts-box__map">
+        <div class="map-placeholder">
+          <span>Карта проезда: г. Казань, ул. Магаданская, 18В</span>
+          <small>Сюда вставляется интерактивный виджет Яндекс Карт</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Автотехцентр «Carta» — Казань, ул. Магаданская, 18В</span>
+      <span>Информация на сайте не является публичной офертой</span>
+    </div>
+  </footer>
+
+  <!-- ЗАКРЕПЛЕННАЯ ПАНЕЛЬ ДЛЯ СМАРТФОНОВ -->
+  <div class="mobile-bar">
+    <a href="tel:+79872780021" class="mobile-bar__btn mobile-bar__btn--call">Позвонить</a>
+    <a href="https://max.ru" target="_blank" rel="noopener" class="mobile-bar__btn mobile-bar__btn--max">Запись в MAX</a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("bookingForm");
+      const statusEl = document.getElementById("formStatus");
+      const serviceSelect = form.querySelector('select[name="service"]');
+
+      document.querySelectorAll(".js-select-service").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosenService = btn.getAttribute("data-service");
+          if (chosenService) {
+            serviceSelect.value = chosenService;
+          }
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const name = formData.get("name");
+        const phone = formData.get("phone");
+        const service = formData.get("service");
+
+        statusEl.textContent = "Заявка сформирована! Открываем MAX...";
+        const text = encodeURIComponent(
+          `Здравствуйте! Хочу записаться в автотехцентр Carta.\nИмя: ${name}\nТелефон: ${phone}\nУслуга: ${service}`
+        );
+
+        setTimeout(() => {
+          window.open(`https://max.ru/?text=${text}`, "_blank");
+          form.reset();
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>
